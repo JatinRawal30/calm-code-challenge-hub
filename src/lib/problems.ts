@@ -11,9 +11,11 @@ export function filterProblems(
   query: string,
   difficulty: DifficultyFilter,
   status: StatusFilter,
+  tag?: string,
 ): Problem[] {
   const q = query.trim().toLowerCase();
   return list.filter((p) => {
+    if (tag && !p.tags.includes(tag)) return false;
     if (difficulty !== "All" && p.difficulty !== difficulty) return false;
     if (status === "Solved" && !solved.has(p.id)) return false;
     if (status === "Unsolved" && solved.has(p.id)) return false;
@@ -32,4 +34,9 @@ export function pageItems(current: number, total: number): (number | "…")[] {
   if (current <= 4) return [1, 2, 3, 4, 5, "…", total];
   if (current >= total - 3) return [1, "…", total - 4, total - 3, total - 2, total - 1, total];
   return [1, "…", current - 1, current, current + 1, "…", total];
+}
+
+/** How many problems carry the given topic tag. */
+export function countByTag(list: Problem[], tag: string): number {
+  return list.filter((p) => p.tags.includes(tag)).length;
 }
