@@ -108,13 +108,13 @@ export function ProblemsBrowser() {
               </span>
               <span className="flex items-baseline gap-3 truncate">
                 <span className="w-7 shrink-0 text-right font-mono text-xs text-faint">{p.id}</span>
-                <span className="truncate text-[1.02rem] transition-colors group-hover:text-primary">{p.title}</span>
+                <span className="truncate font-display text-base font-medium transition-colors group-hover:text-primary">{p.title}</span>
               </span>
               <span className={cn("col-start-2 flex items-center gap-2 pl-10 text-sm md:col-start-auto md:pl-0", diffText[p.difficulty])}>
                 <span className={cn("size-1.5 rounded-full", diffDot[p.difficulty])} />
                 {p.difficulty}
               </span>
-              <span className="col-start-2 truncate pl-10 font-mono text-xs text-muted-foreground md:col-start-auto md:pl-0">
+              <span className="col-start-2 truncate pl-10 font-display text-sm font-normal text-muted-foreground md:col-start-auto md:pl-0">
                 {p.tags.join("  ·  ")}
               </span>
             </li>
