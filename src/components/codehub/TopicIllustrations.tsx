@@ -72,6 +72,7 @@ export function TopicIllustrations({ counts }: { counts: Record<string, number> 
         <CarouselContent className="-ml-4 sm:-ml-6">
           {topics.map((topic) => {
             const a = art[topic.slug];
+            if (!a) return null;
             return (
               <CarouselItem key={topic.slug} className="basis-1/2 pl-4 sm:basis-1/3 sm:pl-6 md:basis-1/4 lg:basis-1/5">
                 <Link
