@@ -81,7 +81,7 @@ export function ProblemsBrowser() {
         <Segmented label="Status" options={["All", "Solved", "Unsolved"] as const} value={status} onChange={reset(setStatus)} />
       </div>
 
-      <div className="mt-10 hidden grid-cols-[3rem_1fr_8rem_17rem] px-4 pb-3 text-xs uppercase tracking-[0.18em] text-faint md:grid">
+      <div className="mt-10 hidden grid-cols-[4.5rem_1fr_8rem_17rem] px-4 pb-3 text-xs uppercase tracking-[0.18em] text-faint md:grid">
         <span>Status</span>
         <span>Title</span>
         <span>Level</span>
@@ -95,7 +95,7 @@ export function ProblemsBrowser() {
             <li
               key={p.id}
               style={{ animationDelay: `${i * 30}ms` }}
-              className="fade-up group grid cursor-pointer grid-cols-[3rem_1fr] items-center gap-y-1 rounded-2xl px-4 py-4 transition-colors hover:bg-surface md:grid-cols-[3rem_1fr_8rem_17rem]"
+              className="fade-up group grid cursor-pointer grid-cols-[4.5rem_1fr] items-center gap-y-1 rounded-2xl px-4 py-4 transition-colors hover:bg-surface md:grid-cols-[4.5rem_1fr_8rem_17rem]"
             >
               <span>
                 {solved ? (
