@@ -9,8 +9,10 @@ import { countByTag } from "@/lib/problems";
 const counts = Object.fromEntries(topics.map((t) => [t.slug, countByTag(problems, t.tag)]));
 
 export const Route = createFileRoute("/")({
-  validateSearch: (search: Record<string, unknown>): { topic?: string } =>
-    findTopic(typeof search.topic === "string" ? search.topic : undefined) ? { topic: search.topic as string } : {},
+  validateSearch: (search: Record<string, unknown>): { topic?: string } => {
+    const slug = search["topic"];
+    return typeof slug === "string" && findTopic(slug) ? { topic: slug } : {};
+  },
   head: () => ({
     meta: [
       { title: "Problems — CodeHub" },

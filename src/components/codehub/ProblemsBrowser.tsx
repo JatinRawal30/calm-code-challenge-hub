@@ -48,7 +48,7 @@ function Segmented<T extends string>({
   );
 }
 
-export function ProblemsBrowser({ topic }: { topic?: Topic }) {
+export function ProblemsBrowser({ topic }: { topic?: Topic | undefined }) {
   const [query, setQuery] = useState("");
   const [difficulty, setDifficulty] = useState<DifficultyFilter>("All");
   const [status, setStatus] = useState<StatusFilter>("All");
