@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Problem filtering and page-number logic live in `src/lib/problems.ts` as pure functions (tested in `problems.test.ts`) so UI components stay presentational.
+- Every page wraps its content in `PageShell` (`src/components/codehub`) so header and soft background stay consistent.
