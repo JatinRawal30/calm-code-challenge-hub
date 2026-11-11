@@ -1,8 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell } from "@/components/codehub/PageShell";
 import { ProblemsBrowser } from "@/components/codehub/ProblemsBrowser";
-import { ProgressOrbit } from "@/components/codehub/ProgressOrbit";
-import { problems, solvedIds } from "@/data/problems";
+import { TopicIllustrations } from "@/components/codehub/TopicIllustrations";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -21,7 +20,7 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <PageShell>
-      <section className="fade-up flex flex-col gap-12 pt-16 md:flex-row md:items-center md:justify-between">
+      <section className="fade-up grid gap-10 pt-16 md:grid-cols-2 md:items-center md:gap-8">
         <div className="max-w-xl">
           <p className="mb-4 text-sm tracking-[0.2em] text-primary uppercase">Breathe in. Code out.</p>
           <h1 className="font-display text-5xl font-semibold leading-[1.05] tracking-tight md:text-6xl">
@@ -31,7 +30,7 @@ function Index() {
             Practice coding interview questions, sharpen algorithmic skills, and compete with peers — one calm problem at a time.
           </p>
         </div>
-        <ProgressOrbit problems={problems} solved={solvedIds} />
+        <TopicIllustrations />
       </section>
       <ProblemsBrowser />
     </PageShell>

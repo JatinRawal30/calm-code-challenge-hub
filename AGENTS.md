@@ -32,3 +32,4 @@ use the editor.
 ## Project rules
 - Problem filtering and page-number logic live in `src/lib/problems.ts` as pure functions (tested in `problems.test.ts`) so UI components stay presentational.
 - Every page wraps its content in `PageShell` (`src/components/codehub`) so header and soft background stay consistent.
+- Keep the homepage topic artwork in a presentational `TopicIllustrations` component with imported image assets so it stays independent of problem filtering and progress data.
