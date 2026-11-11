@@ -1,5 +1,7 @@
-import { useMemo, useState } from "react";
-import { Check, Search } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Link } from "@tanstack/react-router";
+import { Check, Search, X } from "lucide-react";
+import type { Topic } from "@/data/topics";
 import { cn } from "@/lib/utils";
 import { problems, solvedIds, type Difficulty } from "@/data/problems";
 import {
@@ -46,15 +48,27 @@ function Segmented<T extends string>({
   );
 }
 
-export function ProblemsBrowser() {
+export function ProblemsBrowser({ topic }: { topic?: Topic | undefined }) {
   const [query, setQuery] = useState("");
   const [difficulty, setDifficulty] = useState<DifficultyFilter>("All");
   const [status, setStatus] = useState<StatusFilter>("All");
   const [page, setPage] = useState(1);
+  const sectionRef = useRef<HTMLElement>(null);
+  const firstRender = useRef(true);
+
+  // Opening a topic card starts the list at page 1 and glides down to it.
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false;
+      if (!topic) return;
+    }
+    setPage(1);
+    if (topic) sectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [topic]);
 
   const filtered = useMemo(
-    () => filterProblems(problems, solvedIds, query, difficulty, status),
-    [query, difficulty, status],
+    () => filterProblems(problems, solvedIds, query, difficulty, status, topic?.tag),
+    [query, difficulty, status, topic],
   );
   const total = pageCount(filtered.length);
   const current = Math.min(page, total);
@@ -66,7 +80,22 @@ export function ProblemsBrowser() {
   };
 
   return (
-    <section className="mt-16">
+    <section ref={sectionRef} id="problems" className="mt-16 scroll-mt-24">
+      {topic && (
+        <div className="mb-6 flex items-center gap-3">
+          <span className="text-xs uppercase tracking-[0.18em] text-faint">Topic</span>
+          <span className="font-display text-lg font-medium text-primary">{topic.title}</span>
+          <span className="text-sm text-muted-foreground">· {filtered.length} problems</span>
+          <Link
+            to="/"
+            search={{}}
+            resetScroll={false}
+            className="ml-1 flex items-center gap-1 rounded-full bg-surface px-3 py-1 text-sm text-muted-foreground transition-colors hover:bg-surface-hover hover:text-foreground"
+          >
+            <X className="size-3.5" /> Show all
+          </Link>
+        </div>
+      )}
       <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
         <label className="flex h-11 min-w-0 flex-1 basis-72 items-center gap-3 rounded-full bg-surface px-5 text-muted-foreground transition-colors focus-within:bg-surface-hover">
           <Search className="size-4 shrink-0" />
